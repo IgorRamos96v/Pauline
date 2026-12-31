@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz 2027, Pauline!</title>
+<style>
+  :root { --gold:#f8d77a; --cream:#fff7dc; --dark:#080b20; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; overflow-x:hidden; color:var(--cream);
+    font-family:Georgia, 'Times New Roman', serif;
+    background:radial-gradient(ellipse at 50% 5%, #30305d 0%, #111633 42%, #050713 100%);
+    display:grid; place-items:center; padding:28px 16px;
+  }
+  .glow { position:fixed; inset:0; pointer-events:none; background:radial-gradient(circle at 50% 45%, #e6b94a18, transparent 48%); }
+  .card {
+    position:relative; width:min(760px,100%); padding:clamp(28px,6vw,58px);
+    text-align:center; border:1px solid #e9c96d99; border-radius:26px;
+    background:linear-gradient(145deg,#161b3beF,#090d22f5);
+    box-shadow:0 0 55px #e6bd4b22, inset 0 0 35px #f6d77a0b;
+  }
+  .topline { color:var(--gold); letter-spacing:.34em; font: bold 12px Arial,sans-serif; }
+  h1 { margin:18px 0 4px; font-size:clamp(42px,9vw,76px); line-height:1; color:var(--gold); text-shadow:0 0 22px #e6bd4b66; }
+  .year { font: bold clamp(52px,12vw,100px) Arial,sans-serif; letter-spacing:.12em; color:#fff2bd; text-shadow:0 0 28px #e5bd5c77; }
+  .divider { margin:22px auto; width:130px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+  .greeting { font-size:clamp(18px,3vw,22px); line-height:1.65; color:#f8f1df; }
+  .greeting strong { color:var(--gold); }
+  .bubbles { font-size:34px; margin:18px 0 8px; letter-spacing:12px; }
+  button {
+    margin-top:25px; padding:16px 25px; border:1px solid #ffe6a0; border-radius:999px;
+    color:#171329; background:linear-gradient(135deg,#fff0ad,#d9a936);
+    font: bold 15px Arial,sans-serif; letter-spacing:.04em; cursor:pointer;
+    box-shadow:0 7px 25px #d9a93644; transition:transform .2s,filter .2s;
+  }
+  button:hover { transform:translateY(-3px) scale(1.03); filter:brightness(1.08); }
+  button:active { transform:scale(.98); }
+  #phrase {
+    min-height:105px; margin:25px auto 0; max-width:570px; display:grid; place-items:center;
+    font-size:clamp(19px,3.4vw,27px); line-height:1.5; color:#fff2c9;
+  }
+  .reveal { animation:reveal .8s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes reveal {
+    0% { opacity:0; transform:translateY(18px) scale(.96); filter:blur(7px); }
+    65% { opacity:1; transform:translateY(-3px) scale(1.02); filter:blur(0); }
+    100% { opacity:1; transform:translateY(0) scale(1); }
+  }
+  .signature { margin-top:22px; color:#c9c5d6; font:12px Arial,sans-serif; letter-spacing:.13em; }
+  .spark {
+    position:fixed; top:-12px; width:5px; height:5px; border-radius:50%;
+    background:#ffe79a; box-shadow:0 0 12px 3px #f6cf65aa; pointer-events:none;
+    animation:fall linear forwards;
+  }
+  @keyframes fall { to { transform:translateY(110vh) rotate(720deg); opacity:0; } }
+  .footer { margin-top:20px; font:11px Arial,sans-serif; color:#9696ae; letter-spacing:.12em; }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<main class="card">
+  <div class="topline">✦ UMA NOVA HISTÓRIA COMEÇA ✦</div>
+  <h1>Feliz Ano Novo,</h1>
+  <div class="year">2027</div>
+  <div class="divider"></div>
+  <div class="bubbles" aria-hidden="true">🥂 ✨ 🎆</div>
+  <p class="greeting">
+    <strong>Pauline</strong>, que 2027 chegue trazendo muita paz, saúde,
+    amor, alegrias e infinitas oportunidades!<br>
+    Desejo a você e a toda a sua família um ano maravilhoso,
+    repleto de momentos especiais, conquistas e motivos para sorrir.
+    Que nunca faltem esperança, união e bênçãos no caminho de vocês!
+  </p>
+  <button id="surprise" type="button">✨ Clique aqui para uma frase para 2027 ✨</button>
+  <div id="phrase" aria-live="polite">Uma surpresa especial espera por você…</div>
+  <div class="divider"></div>
+  <div class="signature">COM CARINHO, DESEJANDO UM ANO EXTRAORDINÁRIO</div>
+  <div class="footer">BRINDE AOS NOVOS COMEÇOS • 2027</div>
+</main>
+<script>
+const phrases = [
+  "Que em 2027 seus sonhos encontrem coragem para florescer e motivos para se tornar realidade. ✨",
+  "Que cada amanhecer traga uma nova chance, cada desafio ensine algo e cada conquista seja celebrada. 🥂",
+  "Que a paz more em sua casa, o amor esteja em sua família e a felicidade acompanhe seus passos. 💛",
+  "Não espere que o ano seja perfeito: faça de cada momento uma oportunidade de ser feliz. 🎆",
+  "Que 2027 seja escrito com saúde, boas surpresas, abraços sinceros e memórias inesquecíveis! 🌟",
+  "Um brinde ao que passou, gratidão pelo que ficou e esperança por tudo de lindo que ainda virá! 🥂"
+];
+let last = -1;
+document.getElementById('surprise').addEventListener('click', () => {
+  let next;
+  do { next = Math.floor(Math.random() * phrases.length); } while (next === last && phrases.length > 1);
+  last = next;
+  const box = document.getElementById('phrase');
+  box.classList.remove('reveal');
+  void box.offsetWidth;
+  box.textContent = phrases[next];
+  box.classList.add('reveal');
+  for (let i=0; i<18; i++) {
+    const s = document.createElement('i');
+    s.className = 'spark';
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.animationDuration = (1.7 + Math.random()*2.3) + 's';
+    s.style.opacity = .5 + Math.random()*.5;
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 4200);
+  }
+});
+</script>
+</body>
+</html>
